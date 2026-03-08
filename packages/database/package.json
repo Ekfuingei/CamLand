@@ -1,0 +1,25 @@
+{
+  "name": "@camland/database",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "build": "prisma generate",
+    "migrate": "prisma migrate dev",
+    "migrate:full": "prisma migrate dev && pnpm run postgis",
+    "migrate:postgis": "prisma migrate deploy && psql $DATABASE_URL -f scripts/postgis-setup.sql",
+    "migrate:deploy": "prisma migrate deploy",
+    "postgis": "psql $DATABASE_URL -f scripts/postgis-setup.sql",
+    "seed": "tsx src/seed.ts",
+    "studio": "prisma studio"
+  },
+  "dependencies": {
+    "@camland/types": "workspace:*",
+    "@prisma/client": "^5.22.0",
+    "bcryptjs": "^2.4.3"
+  },
+  "devDependencies": {
+    "prisma": "^5.22.0",
+    "tsx": "^4.19.0",
+    "typescript": "^5.3.0"
+  }
+}

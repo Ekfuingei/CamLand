@@ -1,0 +1,82 @@
+{
+  "nav": {
+    "dashboard": "CamLand",
+    "parcels": "Mes terrains",
+    "verify": "Vérifier un terrain",
+    "tax": "Payer la taxe",
+    "dispute": "Déposer un litige",
+    "whistleblower": "Signaler une fraude"
+  },
+  "login": {
+    "title": "CamLand",
+    "subtitle": "Registre Foncier Numérique",
+    "email": "Email",
+    "password": "Mot de passe",
+    "submit": "Se connecter",
+    "submitting": "Connexion...",
+    "error": "Erreur",
+    "emailRequired": "Email et mot de passe requis",
+    "loginFailed": "Connexion échouée",
+    "connectionError": "Impossible de se connecter au serveur"
+  },
+  "dashboard": {
+    "welcome": "Bienvenue sur CamLand",
+    "subtitle": "Gérez vos titres fonciers en toute confiance",
+    "parcels": "Mes terrains",
+    "verify": "Vérifier un terrain",
+    "tax": "Payer la taxe foncière",
+    "dispute": "Déposer un litige",
+    "whistleblower": "Signaler une fraude"
+  },
+  "parcels": {
+    "title": "Mes terrains",
+    "loading": "Chargement...",
+    "empty": "Aucun terrain enregistré"
+  },
+  "verify": {
+    "title": "Vérifier un terrain",
+    "parcelLabel": "ID de la parcelle",
+    "verifyBtn": "Vérifier",
+    "owner": "Propriétaire",
+    "status": "Statut",
+    "connectionError": "Erreur de connexion"
+  },
+  "payTax": {
+    "title": "Payer la taxe foncière",
+    "parcelLabel": "ID de la parcelle",
+    "payBtn": "Payer la taxe foncière",
+    "initiating": "Initier le paiement via Mobile Money...",
+    "initiated": "Paiement initié. Réf: {{ref}}",
+    "error": "Erreur",
+    "connectionError": "Impossible de contacter le serveur"
+  },
+  "dispute": {
+    "title": "Déposer un litige",
+    "parcelPlaceholder": "ID parcelle contestée",
+    "descriptionPlaceholder": "Description du litige et preuves...",
+    "fee": "Frais de dépôt: 5 000 FCFA",
+    "submitBtn": "Déposer le litige",
+    "loginRequired": "Connectez-vous pour déposer un litige.",
+    "initiating": "Initiation du paiement des frais (5 000 FCFA)...",
+    "initiated": "Paiement initié. Réf: {{ref}}. Payez puis déposez avec cette référence.",
+    "filed": "Litige déposé.",
+    "connectionError": "Erreur de connexion."
+  },
+  "whistleblower": {
+    "title": "Signaler une fraude",
+    "category": "Catégorie",
+    "categoryFraud": "Fraude",
+    "categoryManipulation": "Manipulation",
+    "categoryCorruption": "Corruption",
+    "categoryOther": "Autre",
+    "description": "Description (min. 20 caractères)",
+    "placeholder": "Décrivez la fraude ou manipulation...",
+    "submitBtn": "Envoyer anonymement",
+    "success": "✓ Rapport reçu",
+    "successMsg": "Votre signalement sera examiné par le bureau indépendant. Vous restez anonyme si vous le souhaitez."
+  },
+  "common": {
+    "language": "Langue",
+    "error": "Erreur"
+  }
+}

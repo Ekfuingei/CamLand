@@ -1,0 +1,28 @@
+{
+  "name": "camland",
+  "version": "1.0.0",
+  "private": true,
+  "description": "CamLand — Cameroon Digital Land Registry System",
+  "scripts": {
+    "build": "turbo run build",
+    "dev": "turbo run dev",
+    "lint": "turbo run lint",
+    "test": "turbo run test",
+    "test:api": "pnpm --filter @camland/api test",
+    "test:e2e": "playwright test",
+    "clean": "turbo run clean && rm -rf node_modules",
+    "db:migrate": "pnpm --filter @camland/database migrate",
+    "db:seed": "pnpm --filter @camland/database seed",
+    "db:postgis": "pnpm --filter @camland/database postgis",
+    "db:studio": "pnpm --filter @camland/database studio"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.49.0",
+    "turbo": "^2.3.0",
+    "typescript": "^5.3.0"
+  },
+  "packageManager": "pnpm@9.0.0",
+  "engines": {
+    "node": ">=20"
+  }
+}

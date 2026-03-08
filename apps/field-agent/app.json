@@ -1,0 +1,29 @@
+{
+  "expo": {
+    "name": "CamLand Field Agent",
+    "slug": "camland-field-agent",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "dark",
+    "splash": {
+      "image": "./assets/splash.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#0d2818"
+    },
+    "plugins": [
+      "expo-location",
+      "expo-sqlite"
+    ],
+    "android": {
+      "package": "cm.camland.fieldagent",
+      "permissions": ["ACCESS_FINE_LOCATION", "ACCESS_COARSE_LOCATION"]
+    },
+    "ios": {
+      "bundleIdentifier": "cm.camland.fieldagent",
+      "infoPlist": {
+        "NSLocationWhenInUseUsageDescription": "CamLand needs location to survey parcel boundaries"
+      }
+    }
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "login": {
+    "title": "Bureau Indépendant — Signalements",
+    "subtitle": "Connexion réservée aux agents du bureau",
+    "email": "Email",
+    "password": "Mot de passe",
+    "submit": "Se connecter",
+    "submitting": "Connexion...",
+    "loginFailed": "Connexion échouée",
+    "connectionError": "Impossible de se connecter"
+  },
+  "portal": {
+    "title": "Bureau Indépendant — Signalements",
+    "logout": "Déconnexion",
+    "statusFilter": "Statut:",
+    "all": "Tous",
+    "pending": "En attente",
+    "underReview": "En cours",
+    "resolved": "Résolu",
+    "takeCharge": "Prendre en charge",
+    "markResolved": "Marquer résolu",
+    "evidence": "Preuves"
+  },
+  "common": {
+    "language": "Langue"
+  }
+}

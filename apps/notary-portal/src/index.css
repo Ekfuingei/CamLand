@@ -1,0 +1,158 @@
+/* CamLand Notary Portal — Polished Dark Theme */
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&family=Instrument+Serif:ital@0;1&display=swap');
+
+:root {
+  --color-bg: #0f1419;
+  --color-surface: #1a2332;
+  --color-surface-elevated: #222d3d;
+  --color-border: #2d3a4d;
+  --color-primary: #00c853;
+  --color-primary-dim: #00a843;
+  --color-text: #e8edf5;
+  --color-text-muted: #8b9bb4;
+  --color-danger: #ff5252;
+  --font-sans: 'DM Sans', system-ui, sans-serif;
+  --font-serif: 'Instrument Serif', Georgia, serif;
+  --radius: 10px;
+  --radius-lg: 14px;
+  --shadow: 0 2px 12px rgba(0, 0, 0, 0.2);
+  --shadow-lg: 0 8px 32px rgba(0, 0, 0, 0.3);
+  --transition: 0.2s ease;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: var(--font-sans);
+  background: var(--color-bg);
+  color: var(--color-text);
+  line-height: 1.6;
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3 {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  line-height: 1.2;
+}
+
+.layout { display: flex; min-height: 100vh; }
+
+.sidebar {
+  width: 260px;
+  background: var(--color-surface);
+  border-right: 1px solid var(--color-border);
+  display: flex;
+  flex-direction: column;
+  padding: 1.25rem 0;
+}
+
+.logo {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  padding: 0 1.25rem 1.25rem;
+  border-bottom: 1px solid var(--color-border);
+  margin-bottom: 1.25rem;
+}
+
+.logo h1 { font-size: 1.15rem; margin: 0; color: var(--color-text); }
+.logo-sub { font-size: 0.75rem; color: var(--color-text-muted); }
+.logo-icon { width: 40px; height: 40px; flex-shrink: 0; }
+
+.sidebar nav {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  padding: 0 0.75rem;
+}
+
+.sidebar nav a {
+  padding: 0.65rem 1rem;
+  color: var(--color-text-muted);
+  text-decoration: none;
+  border-radius: var(--radius);
+  font-weight: 500;
+  transition: all var(--transition);
+}
+
+.sidebar nav a:hover {
+  color: var(--color-primary);
+  background: rgba(0, 200, 83, 0.08);
+}
+
+.sidebar nav a.active {
+  color: var(--color-primary);
+  background: rgba(0, 200, 83, 0.12);
+}
+
+.sidebar .lang-wrap { margin-top: auto; padding: 1rem 1.25rem; }
+
+.sidebar .lang-select {
+  width: 100%;
+  padding: 0.5rem 0.75rem;
+  font-size: 0.9rem;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  background: var(--color-surface-elevated);
+  color: var(--color-text);
+  cursor: pointer;
+  transition: border-color var(--transition);
+}
+
+.sidebar .lang-select:hover, .sidebar .lang-select:focus {
+  border-color: var(--color-primary);
+  outline: none;
+}
+
+.content { flex: 1; padding: 2rem; overflow: auto; }
+
+.page {
+  max-width: 1000px;
+  animation: fadeIn 0.3s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.page h1 { font-size: 1.75rem; color: var(--color-text); margin: 0 0 0.5rem 0; }
+.page .subtitle { color: var(--color-text-muted); margin: 0 0 1.75rem 0; font-size: 1rem; }
+
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 1rem;
+  margin-top: 1.5rem;
+}
+
+.card {
+  padding: 1.5rem;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow);
+  transition: all var(--transition);
+}
+
+.card:hover { border-color: rgba(0, 200, 83, 0.25); }
+
+.card .stat-value {
+  display: block;
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--color-primary);
+}
+
+.card .stat-label {
+  font-size: 0.9rem;
+  color: var(--color-text-muted);
+  margin-top: 0.35rem;
+}
+
+@media (max-width: 768px) {
+  .sidebar { width: 200px; }
+  .content { padding: 1.25rem; }
+}

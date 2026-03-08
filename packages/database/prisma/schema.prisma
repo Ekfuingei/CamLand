@@ -1,0 +1,429 @@
+// CamLand Database Schema
+// PostgreSQL + PostGIS for spatial queries
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// Enable PostGIS extension (run manually: CREATE EXTENSION IF NOT EXISTS postgis;)
+// Parcel geometry stored as native PostGIS geometry type
+
+model User {
+  id             String    @id @default(cuid())
+  nationalId     String    @unique
+  email          String    @unique
+  phone          String
+  firstName      String
+  lastName       String
+  passwordHash   String?   // bcrypt hash for login
+  role           String    // citizen, ministry_officer, notary, judge, field_agent, admin, whistleblower_officer
+  walletAddress  String?
+  createdAt      DateTime  @default(now())
+  updatedAt      DateTime  @updatedAt
+
+  parcels        Parcel[]
+  transactions   Transaction[]
+  disputes       Dispute[]
+  auditLogs      AuditLog[]
+}
+
+model Parcel {
+  id                 String    @id @default(cuid())
+  parcelId           String    @unique // Human-readable: CM-CEN-YDE-001-000001
+  ownerId            String
+  ownerWalletAddress String
+  geometry           Json      // GeoJSON Polygon - PostGIS can use raw SQL for spatial queries
+  geometryHash       String    // IPFS/content hash of geometry
+  areaSqm            Float
+  titleType          String    // freehold, leasehold, customary
+  status             String    @default("active") // active, disputed, frozen, encumbered
+  trustGrade         String    @default("D") // A, B, C, D, E
+  region             String
+  division           String
+  subdivision        String
+  arrondissement     String
+  landUse            String
+  estimatedValueFcfa Float?
+  blockchainTokenId  String?
+  ipfsDocumentHash    String?
+  createdAt          DateTime  @default(now())
+  updatedAt          DateTime  @updatedAt
+
+  owner            User              @relation(fields: [ownerId], references: [id])
+  transactions     Transaction[]
+  disputes         Dispute[]
+  taxRecords       TaxRecord[]
+  saleTransfers    SaleTransfer[]
+  willHeirs        WillHeir[]
+  inheritanceCases InheritanceCase[]
+  leases           Lease[]
+  mortgages        Mortgage[]
+  droneSurveys     DroneSurvey[]
+  fieldBoundarySurveys FieldBoundarySurvey[]
+  witnessStatements WitnessStatement[]
+  diasporaRegistrations DiasporaRegistration[]
+  landVerifyTokens LandVerifyToken[]
+  heirEscrows      HeirEscrow[]
+  satelliteEncroachmentFlags SatelliteEncroachmentFlag[]
+}
+
+model Transaction {
+  id          String   @id @default(cuid())
+  parcelId    String
+  type        String   // registration, sale, inheritance, gift, lease, mortgage
+  status      String   @default("pending") // pending, approved, rejected, completed, cancelled
+  initiatorId String
+  amountFcfa  Float?
+  metadata    Json     @default("{}")
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  parcel   Parcel @relation(fields: [parcelId], references: [id])
+  initiator User  @relation(fields: [initiatorId], references: [id])
+}
+
+model Dispute {
+  id               String    @id @default(cuid())
+  parcelId         String
+  filerId          String
+  winnerId         String?   // Set when resolved; used for refund when filer wins
+  previousOwnerId  String?   // Owner before ruling; for appeal eligibility
+  status          String    @default("filed") // filed, under_review, adjudication, resolved, appealed
+  evidenceHashes   Json      // Array of IPFS hashes
+  ruling           String?
+  resolvedAt       DateTime?
+  filingFeeRefunded Boolean @default(false) // 5k refund when filer wins
+  appealCount      Int      @default(0)     // Max 1 appeal allowed
+  disputeRiskScore Int?     // AI dispute risk score (0-100)
+  disputeRiskRecommendation String? // AI recommendation for review
+  createdAt        DateTime  @default(now())
+  updatedAt        DateTime  @updatedAt
+
+  parcel Parcel @relation(fields: [parcelId], references: [id])
+  filer  User   @relation(fields: [filerId], references: [id])
+}
+
+model TaxRecord {
+  id         String    @id @default(cuid())
+  parcelId   String
+  year       Int
+  amountFcfa Float
+  paidAt     DateTime?
+  penaltyFcfa Float?   @default(0)
+  status          String    @default("pending") // pending, paid, overdue, flagged, lien, court_referred
+  courtReferredAt DateTime?
+  createdAt       DateTime  @default(now())
+  updatedAt       DateTime  @updatedAt
+
+  parcel Parcel @relation(fields: [parcelId], references: [id])
+
+  @@unique([parcelId, year])
+}
+
+// Payment confirmations from mobile money webhook - for dispute filing, etc.
+model PaymentRecord {
+  id          String   @id @default(cuid())
+  reference   String   @unique
+  amountFcfa Float
+  purpose     String   // dispute_filing, registration, transfer, etc.
+  status      String   @default("pending") // pending, completed, failed
+  metadata    Json?    // parcelId, userId, etc.
+  confirmedAt DateTime?
+  createdAt   DateTime @default(now())
+}
+
+model AuditLog {
+  id        String   @id @default(cuid())
+  userId    String?
+  action    String
+  resource  String   // parcel, transaction, dispute, user
+  resourceId String?
+  metadata  Json     @default("{}")
+  ipAddress String?
+  createdAt DateTime @default(now())
+
+  user User? @relation(fields: [userId], references: [id], onDelete: SetNull)
+}
+
+// Sale workflow: seller initiates, buyer pays, notary + MINDCAF sign, 72h cooling
+model SaleTransfer {
+  id              String    @id @default(cuid())
+  parcelId        String
+  sellerId        String
+  buyerId        String
+  amountFcfa      Float
+  blockchainTxId  String?
+  status          String    @default("pending") // pending, payment_pending, signed, cooling, completed, cancelled
+  sellerSignedAt  DateTime?
+  buyerSignedAt   DateTime?
+  notarySignedAt  DateTime?
+  mindcafSignedAt DateTime?
+  coolingEndsAt   DateTime?
+  completedAt     DateTime?
+  createdAt       DateTime  @default(now())
+  updatedAt       DateTime  @updatedAt
+
+  parcel Parcel @relation(fields: [parcelId], references: [id])
+}
+
+// Digital will: encrypted on IPFS, versioned on blockchain
+model Will {
+  id        String      @id @default(cuid())
+  ownerId   String
+  ipfsHash  String
+  version   Int         @default(1)
+  isUnlocked Boolean   @default(false)
+  heirs     WillHeir[]
+  createdAt DateTime   @default(now())
+  updatedAt DateTime   @updatedAt
+}
+
+model WillHeir {
+  id        String  @id @default(cuid())
+  willId    String
+  parcelId  String
+  heirId    String
+  sharePct  Float
+  isMinor   Boolean @default(false)
+  guardianId String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  will   Will   @relation(fields: [willId], references: [id])
+  parcel Parcel @relation(fields: [parcelId], references: [id])
+}
+
+// Inheritance without will: traditional council / notary ruling
+model InheritanceCase {
+  id        String            @id @default(cuid())
+  deceasedId String
+  parcelId  String
+  status    String            @default("open") // open, ruling_pending, completed
+  rulingHash String?          // IPFS hash of signed ruling
+  heirs     InheritanceHeir[]
+  completedAt DateTime?
+  createdAt DateTime         @default(now())
+  updatedAt DateTime         @updatedAt
+
+  parcel Parcel @relation(fields: [parcelId], references: [id])
+}
+
+model InheritanceHeir {
+  id                String   @id @default(cuid())
+  inheritanceCaseId String
+  heirId            String
+  sharePct          Float
+  isMinor           Boolean  @default(false)
+  guardianId        String?
+  parcelSubdivision Json?    // If parcel split, geometry of heir's portion
+  createdAt         DateTime @default(now())
+  updatedAt         DateTime @updatedAt
+
+  inheritanceCase InheritanceCase @relation(fields: [inheritanceCaseId], references: [id])
+}
+
+// Minor heir escrow: hold parcel until heir turns 18
+model HeirEscrow {
+  id        String   @id @default(cuid())
+  parcelId  String
+  heirId    String
+  guardianId String
+  sharePct  Float
+  releaseAt DateTime  // 18th birthday
+  status    String    @default("active") // active, released
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+
+  parcel Parcel @relation(fields: [parcelId], references: [id])
+}
+
+// LandVerify QR: time-limited token (5 min) for seller identity verification
+model LandVerifyToken {
+  id        String   @id @default(cuid())
+  token     String   @unique
+  parcelId  String
+  ownerId   String
+  expiresAt DateTime
+  createdAt DateTime @default(now())
+
+  parcel Parcel @relation(fields: [parcelId], references: [id])
+}
+
+// Whistleblower reports - independent fraud/manipulation reporting
+model WhistleblowerReport {
+  id          String   @id @default(cuid())
+  reporterId  String?  // Optional - anonymous allowed
+  category    String   // fraud, manipulation, corruption, other
+  description String
+  evidenceRefs String?  // Comma-separated IPFS hashes
+  status      String   @default("pending") // pending, under_review, resolved
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+// Lease: time-bound, tenant pays via mobile money
+model Lease {
+  id          String    @id @default(cuid())
+  parcelId    String
+  ownerId     String
+  tenantId    String
+  startDate   DateTime
+  endDate     DateTime
+  annualRentFcfa Float
+  paymentSchedule String @default("annual") // monthly, annual
+  status      String    @default("active") // active, expired, terminated
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+
+  parcel Parcel @relation(fields: [parcelId], references: [id])
+}
+
+// Mortgage: parcel encumbered until loan repaid
+model Mortgage {
+  id            String    @id @default(cuid())
+  parcelId      String
+  ownerId       String
+  bankId        String
+  principalFcfa Float
+  status        String    @default("active") // active, repaid, foreclosed
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+
+  parcel Parcel @relation(fields: [parcelId], references: [id])
+}
+
+// Community mapping: village chief + elders collectively map land
+model CommunityMappingSession {
+  id          String   @id @default(cuid())
+  region      String
+  division    String
+  village     String
+  chiefId     String
+  mappedAt    DateTime @default(now())
+  ipfsHash    String?  // GeoJSON of community map
+  status      String   @default("pending") // pending, confirmed, digitized
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+// Drone survey: orthophoto for high-priority areas
+model DroneSurvey {
+  id        String   @id @default(cuid())
+  parcelId String
+  ipfsHash String   // Orthophoto map
+  flownAt  DateTime
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  parcel Parcel @relation(fields: [parcelId], references: [id])
+}
+
+// Field boundary survey: GPS-walked parcel polygon from field agent app
+model FieldBoundarySurvey {
+  id        String   @id @default(cuid())
+  parcelId  String?  // Optional - for new parcel registration
+  agentId   String
+  geometry  Json     // GeoJSON Polygon
+  notes     String?
+  photos    Json?    // Array of IPFS hashes
+  createdAt DateTime @default(now())
+
+  parcel Parcel? @relation(fields: [parcelId], references: [id])
+}
+
+// Witness chain: 3 witnesses confirm owner claim (no documents)
+model WitnessStatement {
+  id        String   @id @default(cuid())
+  parcelId String?
+  ownerId   String
+  witnessId String
+  statement String
+  signedAt  DateTime @default(now())
+  createdAt DateTime @default(now())
+
+  parcel Parcel? @relation(fields: [parcelId], references: [id])
+}
+
+// Pre-digitization tribunal: resolve conflicts before digitizing
+model PreDigitizationCase {
+  id          String    @id @default(cuid())
+  claimant1Id String
+  claimant2Id String
+  parcelRef   String    // Description or temp ID
+  status      String    @default("open") // open, evidence_period, ruling, resolved
+  rulingHash  String?
+  winnerId    String?
+  deadlineAt  DateTime?
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+}
+
+// Quarterly land price index per district (Section 8 - Land Valuation)
+model LandPriceIndex {
+  id          String   @id @default(cuid())
+  region      String
+  division    String
+  quarter     String   // e.g. "2025-Q1"
+  pricePerSqm Float
+  landUse     String   // residential, commercial, agricultural
+  parcelCount Int      @default(0)
+  createdAt   DateTime @default(now())
+
+  @@unique([region, division, quarter, landUse])
+}
+
+// Satellite encroachment flags - continuous monitoring (Section 8)
+model SatelliteEncroachmentFlag {
+  id         String   @id @default(cuid())
+  parcelId   String
+  flagType   String   // construction_on_agricultural, boundary_moved, land_use_change
+  detectedAt DateTime @default(now())
+  notes      String?
+  status     String   @default("pending") // pending, inspected, resolved
+  createdAt  DateTime @default(now())
+
+  parcel Parcel @relation(fields: [parcelId], references: [id])
+}
+
+// Physical tax reminder letters for rural owners (Section 11)
+model TaxReminderLetter {
+  id           String   @id @default(cuid())
+  taxRecordId  String
+  parcelId     String
+  ownerId      String
+  year         Int
+  amountFcfa   Float
+  status       String   @default("queued") // queued, printed, sent
+  printedAt    DateTime?
+  sentAt       DateTime?
+  createdAt    DateTime @default(now())
+}
+
+// Bank API keys for mortgage checks (Section 12 - open API to banks)
+model BankApiKey {
+  id        String   @id @default(cuid())
+  bankId    String   @unique
+  bankName  String
+  apiKeyHash String  // bcrypt hash of API key
+  createdAt DateTime @default(now())
+}
+
+// Diaspora: remote owner registration via embassy
+model DiasporaRegistration {
+  id            String   @id @default(cuid())
+  ownerId       String
+  parcelId      String?
+  embassyRef    String
+  localRepId    String
+  status        String   @default("pending") // pending, verified, completed
+  videoVerifiedAt DateTime?
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  parcel Parcel? @relation(fields: [parcelId], references: [id])
+}

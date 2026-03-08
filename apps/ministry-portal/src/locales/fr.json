@@ -1,0 +1,81 @@
+{
+  "nav": {
+    "logoTitle": "MINDCAF",
+    "logoSub": "Registre Foncier",
+    "dashboard": "Tableau de bord",
+    "approvals": "Approbations en attente",
+    "parcels": "Toutes les parcelles",
+    "transactions": "Transactions",
+    "disputes": "Litiges",
+    "reports": "Rapports",
+    "map": "Carte des parcelles",
+    "landRegistry": "Registre Foncier"
+  },
+  "dashboard": {
+    "title": "Tableau de bord Ministère",
+    "subtitle": "Centre de contrôle du registre CamLand",
+    "totalParcels": "Parcelles totales",
+    "pendingApprovals": "Approbations en attente",
+    "activeDisputes": "Litiges actifs",
+    "quickActions": "Actions rapides",
+    "reviewRegistrations": "Examiner les enregistrements en attente",
+    "searchParcels": "Rechercher des parcelles",
+    "generateReports": "Générer des rapports"
+  },
+  "parcels": {
+    "title": "Toutes les parcelles",
+    "subtitle": "Registre foncier national",
+    "parcelId": "ID parcelle",
+    "region": "Région",
+    "division": "Département",
+    "area": "Superficie (m²)",
+    "status": "Statut",
+    "owner": "Propriétaire",
+    "previous": "Précédent",
+    "next": "Suivant",
+    "pageOf": "Page {{current}} sur {{total}}"
+  },
+  "approvals": {
+    "title": "Approbations en attente",
+    "subtitle": "Examiner et approuver les transactions foncières",
+    "parcel": "Parcelle",
+    "type": "Type",
+    "initiator": "Initiateur",
+    "date": "Date",
+    "actions": "Actions",
+    "approve": "Approuver",
+    "reject": "Rejeter",
+    "noPending": "Aucune approbation en attente"
+  },
+  "transactions": {
+    "title": "Transactions",
+    "subtitle": "Toutes les transactions foncières",
+    "id": "ID",
+    "type": "Type",
+    "status": "Statut",
+    "amount": "Montant (FCFA)",
+    "parcel": "Parcelle",
+    "initiator": "Initiateur",
+    "date": "Date"
+  },
+  "disputes": {
+    "title": "Litiges",
+    "subtitle": "Gestion des litiges fonciers (Phase 2)",
+    "comingSoon": "Dépôt de litiges et intégration du portail judiciaire prévus en Phase 2."
+  },
+  "map": {
+    "title": "Carte des parcelles",
+    "subtitle": "Vue géographique des parcelles enregistrées",
+    "mapboxNote": "Intégration Mapbox — ajoutez VITE_MAPBOX_TOKEN pour activer",
+    "parcelsLoaded": "{{count}} parcelles chargées"
+  },
+  "reports": {
+    "title": "Rapports",
+    "subtitle": "Générer des rapports nationaux et régionaux",
+    "comingSoon": "Génération de rapports et analyses prévues en Phase 2."
+  },
+  "common": {
+    "loading": "Chargement...",
+    "language": "Langue"
+  }
+}

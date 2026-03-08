@@ -1,0 +1,52 @@
+{
+  "search": {
+    "title": "CamLand — Vérification Publique",
+    "subtitle": "Recherchez une parcelle par ID ou nom du propriétaire. Gratuit, sans inscription.",
+    "sellersLink": "Vendeurs: générer QR LandVerify",
+    "placeholder": "ID parcelle (ex: CM-CEN-YDE-001) ou nom...",
+    "searching": "Recherche...",
+    "searchBtn": "Rechercher",
+    "results": "Résultats ({{count}})",
+    "owner": "Propriétaire",
+    "parcel": "Parcelle",
+    "status": "Statut",
+    "location": "Localisation",
+    "conflictWarning": "⚠ Conflit en cours",
+    "taxWarning": "⚠ Taxe impayée",
+    "searchFailed": "Recherche échouée",
+    "loadFailed": "Chargement échoué",
+    "notFound": "Non trouvé"
+  },
+  "verify": {
+    "title": "LandVerify",
+    "scanPrompt": "Scannez le QR code du vendeur pour vérifier la parcelle.",
+    "verifying": "Vérification en cours...",
+    "verified": "✓ LandVerify — Parcelle vérifiée",
+    "parcel": "Parcelle",
+    "owner": "Propriétaire",
+    "status": "Statut",
+    "location": "Localisation",
+    "mapLabel": "Limites de la parcelle sur la carte satellite",
+    "officialNote": "Données officielles CamLand. Vérifiez l'identité du vendeur en personne.",
+    "noParcelToken": "Aucun ID parcelle ou token. Scannez le QR du vendeur.",
+    "parcelNotFound": "Parcelle non trouvée",
+    "verifyError": "Erreur de vérification"
+  },
+  "qr": {
+    "title": "Générer QR LandVerify",
+    "subtitle": "Vendeurs: affichez ce QR pour que l'acheteur vérifie la parcelle.",
+    "buyerNote": "L'acheteur scanne ce QR pour vérifier la parcelle",
+    "loading": "Chargement...",
+    "error": "Erreur",
+    "parcelRequired": "Indiquez l'ID parcelle: /verify/generate?parcel=CM-CEN-YDE-001"
+  },
+  "common": {
+    "language": "Langue"
+  },
+  "header": {
+    "title": "Vérification Publique"
+  },
+  "footer": {
+    "tagline": "CamLand — Registre Foncier Numérique du Cameroun"
+  }
+}

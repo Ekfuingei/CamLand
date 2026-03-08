@@ -1,0 +1,27 @@
+{
+  "login": {
+    "title": "Independent Bureau — Reports",
+    "subtitle": "Login reserved for bureau agents",
+    "email": "Email",
+    "password": "Password",
+    "submit": "Sign in",
+    "submitting": "Signing in...",
+    "loginFailed": "Login failed",
+    "connectionError": "Unable to connect"
+  },
+  "portal": {
+    "title": "Independent Bureau — Reports",
+    "logout": "Logout",
+    "statusFilter": "Status:",
+    "all": "All",
+    "pending": "Pending",
+    "underReview": "Under review",
+    "resolved": "Resolved",
+    "takeCharge": "Take charge",
+    "markResolved": "Mark resolved",
+    "evidence": "Evidence"
+  },
+  "common": {
+    "language": "Language"
+  }
+}

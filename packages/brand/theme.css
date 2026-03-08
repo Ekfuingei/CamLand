@@ -1,0 +1,39 @@
+/**
+ * CamLand Brand Theme
+ * Cameroon Digital Land Registry — Unified design tokens
+ * Use: @import '@camland/brand/theme.css';
+ */
+
+:root {
+  /* Primary palette - Earth & Land */
+  --camland-green: #2d5016;
+  --camland-green-light: #4a7c23;
+  --camland-green-dark: #1a3009;
+  
+  /* Neutrals - Sand & Ink */
+  --camland-sand: #e8dcc4;
+  --camland-sand-light: #f5f0e6;
+  --camland-ink: #1c2528;
+  --camland-ink-muted: #4a5c62;
+  
+  /* Accent */
+  --camland-terracotta: #c45c3e;
+  --camland-gold: #d4a853;
+  
+  /* Dark theme (ministry, court) */
+  --camland-bg-dark: #0f1419;
+  --camland-surface-dark: #1a2332;
+  --camland-border-dark: #2d3a4d;
+  --camland-text-dark: #e8edf5;
+  --camland-text-muted-dark: #8b9bb4;
+  
+  /* Typography */
+  --camland-font-sans: 'DM Sans', system-ui, -apple-system, sans-serif;
+  --camland-font-serif: 'Instrument Serif', Georgia, serif;
+  
+  /* Spacing & radius */
+  --camland-radius: 8px;
+  --camland-radius-lg: 12px;
+  --camland-shadow: 0 2px 12px rgba(28, 37, 40, 0.08);
+  --camland-shadow-lg: 0 8px 32px rgba(28, 37, 40, 0.12);
+}

@@ -1,0 +1,32 @@
+{
+  "nav": {
+    "logoTitle": "Notaire",
+    "logoSub": "CamLand",
+    "dashboard": "Tableau de bord",
+    "signatures": "Signatures en attente",
+    "certificates": "Certificats"
+  },
+  "dashboard": {
+    "title": "Tableau de bord Notaire",
+    "subtitle": "Co-signature des transactions, certificats de statut juridique",
+    "pendingSignatures": "Ventes en attente de signature"
+  },
+  "signatures": {
+    "title": "Signatures en attente",
+    "subtitle": "Ventes où acheteur et vendeur ont signé — co-signature notariale requise",
+    "parcel": "Parcelle",
+    "amount": "Montant (FCFA)",
+    "status": "Statut",
+    "actions": "Actions",
+    "sign": "Signer",
+    "noPending": "Aucune vente en attente de signature"
+  },
+  "certificates": {
+    "title": "Certificats de statut juridique",
+    "subtitle": "Demandes de certificats de propriété et statut juridique des parcelles",
+    "note": "Les certificats sont délivrés via le portail citoyen. Consultez l'API /api/verification pour les frais."
+  },
+  "common": {
+    "language": "Langue"
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "home": {
+    "title": "CamLand Field Agent",
+    "subtitle": "Offline parcel surveying",
+    "walkBoundary": "Walk parcel boundary (GPS)",
+    "parcelsOffline": "Parcels offline: {{count}}",
+    "pendingSync": "Pending sync: {{count}}",
+    "syncNow": "Sync now",
+    "syncing": "Syncing..."
+  },
+  "survey": {
+    "gettingLocation": "Getting location...",
+    "locationError": "Location permission required to survey boundaries.",
+    "back": "Back",
+    "points": "Points",
+    "addPoint": "Add point",
+    "complete": "Complete",
+    "reset": "Reset",
+    "cancel": "Cancel",
+    "notEnoughPoints": "Not enough points",
+    "minPoints": "Add at least 3 points to form a boundary.",
+    "saved": "Survey saved",
+    "savedMessage": "Boundary saved offline. Sync when connected.",
+    "ok": "OK"
+  },
+  "common": {
+    "language": "Language"
+  }
+}

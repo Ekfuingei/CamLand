@@ -1,0 +1,32 @@
+{
+  "nav": {
+    "logoTitle": "Notary",
+    "logoSub": "CamLand",
+    "dashboard": "Dashboard",
+    "signatures": "Pending Signatures",
+    "certificates": "Certificates"
+  },
+  "dashboard": {
+    "title": "Notary Dashboard",
+    "subtitle": "Co-sign transactions, property status certificates",
+    "pendingSignatures": "Sales awaiting signature"
+  },
+  "signatures": {
+    "title": "Pending Signatures",
+    "subtitle": "Sales where buyer and seller have signed — notarial co-signature required",
+    "parcel": "Parcel",
+    "amount": "Amount (FCFA)",
+    "status": "Status",
+    "actions": "Actions",
+    "sign": "Sign",
+    "noPending": "No sales awaiting signature"
+  },
+  "certificates": {
+    "title": "Legal Status Certificates",
+    "subtitle": "Property certificate and legal status requests for parcels",
+    "note": "Certificates are issued via the citizen portal. See /api/verification for fees."
+  },
+  "common": {
+    "language": "Language"
+  }
+}

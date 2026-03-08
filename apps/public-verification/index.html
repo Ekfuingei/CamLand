@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
+    <meta name="description" content="Vérifiez l'authenticité d'une parcelle foncière au Cameroun. Recherche par ID parcelle, scan QR ou génération de QR pour vendeurs. Registre foncier numérique CamLand." />
+    <meta name="keywords" content="CamLand, vérification parcelle, registre foncier, Cameroun, titre foncier, cadastre" />
+    <meta name="robots" content="index, follow" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>CamLand | Vérification Publique — Registre Foncier Cameroun</title>
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="CamLand | Vérification Publique — Registre Foncier Cameroun" />
+    <meta property="og:description" content="Vérifiez l'authenticité d'une parcelle foncière au Cameroun. Recherche par ID, scan QR ou génération de QR." />
+    <meta property="og:locale" content="fr_CM" />
+    <meta property="og:locale:alternate" content="en_CM" />
+    <meta property="og:image" content="https://verify.camland.cm/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="CamLand | Vérification Publique" />
+    <meta name="twitter:description" content="Vérifiez l'authenticité d'une parcelle foncière au Cameroun." />
+    <meta name="theme-color" content="#2d5016" />
+    <!-- JSON-LD Structured Data -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "GovernmentOrganization",
+          "@id": "https://camland.cm/#organization",
+          "name": "CamLand",
+          "alternateName": "Registre Foncier Numérique du Cameroun",
+          "description": "Système national de registre foncier numérique du Cameroun combinant SIG, blockchain et mobile money pour éliminer la fraude foncière.",
+          "url": "https://camland.cm",
+          "areaServed": { "@type": "Country", "name": "Cameroun" }
+        },
+        {
+          "@type": "GovernmentService",
+          "@id": "https://verify.camland.cm/#service",
+          "name": "Vérification Publique des Parcelles",
+          "description": "Vérifiez l'authenticité d'une parcelle foncière au Cameroun par ID, scan QR ou génération de QR.",
+          "provider": { "@id": "https://camland.cm/#organization" },
+          "serviceType": "Land Registry Verification",
+          "areaServed": { "@type": "Country", "name": "Cameroun" },
+          "availableLanguage": ["French", "English"]
+        }
+      ]
+    }
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

@@ -1,0 +1,52 @@
+{
+  "search": {
+    "title": "CamLand — Public Verification",
+    "subtitle": "Search for a parcel by ID or owner name. Free, no registration required.",
+    "sellersLink": "Sellers: generate QR LandVerify",
+    "placeholder": "Parcel ID (e.g. CM-CEN-YDE-001) or name...",
+    "searching": "Searching...",
+    "searchBtn": "Search",
+    "results": "Results ({{count}})",
+    "owner": "Owner",
+    "parcel": "Parcel",
+    "status": "Status",
+    "location": "Location",
+    "conflictWarning": "⚠ Ongoing conflict",
+    "taxWarning": "⚠ Unpaid tax",
+    "searchFailed": "Search failed",
+    "loadFailed": "Failed to load",
+    "notFound": "Not found"
+  },
+  "verify": {
+    "title": "LandVerify",
+    "scanPrompt": "Scan the seller's QR code to verify the parcel.",
+    "verifying": "Verifying...",
+    "verified": "✓ LandVerify — Parcel verified",
+    "parcel": "Parcel",
+    "owner": "Owner",
+    "status": "Status",
+    "location": "Location",
+    "mapLabel": "Parcel boundaries on satellite map",
+    "officialNote": "Official CamLand data. Verify seller identity in person.",
+    "noParcelToken": "No parcel ID or token. Scan the seller's QR.",
+    "parcelNotFound": "Parcel not found",
+    "verifyError": "Verification error"
+  },
+  "qr": {
+    "title": "Generate QR LandVerify",
+    "subtitle": "Sellers: display this QR for the buyer to verify the parcel.",
+    "buyerNote": "Buyer scans this QR to verify the parcel",
+    "loading": "Loading...",
+    "error": "Error",
+    "parcelRequired": "Specify parcel ID: /verify/generate?parcel=CM-CEN-YDE-001"
+  },
+  "common": {
+    "language": "Language"
+  },
+  "header": {
+    "title": "Public Verification"
+  },
+  "footer": {
+    "tagline": "CamLand — Cameroon Digital Land Registry"
+  }
+}

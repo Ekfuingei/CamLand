@@ -1,0 +1,35 @@
+{
+  "nav": {
+    "logoTitle": "Tribunal CamLand",
+    "logoSub": "Litiges fonciers",
+    "dashboard": "Tableau de bord",
+    "disputes": "Litiges",
+    "rulings": "Décisions"
+  },
+  "dashboard": {
+    "title": "Tableau de bord Tribunal",
+    "subtitle": "Gestion des litiges fonciers",
+    "totalDisputes": "Litiges total",
+    "pending": "En attente"
+  }
+  "disputes": {
+    "title": "Litiges",
+    "subtitle": "Liste des litiges fonciers",
+    "parcel": "Parcelle",
+    "filer": "Déposant",
+    "status": "Statut",
+    "date": "Date",
+    "none": "Aucun litige"
+  },
+  "rulings": {
+    "title": "Décisions",
+    "subtitle": "Litiges résolus",
+    "parcel": "Parcelle",
+    "ruling": "Décision",
+    "resolutionDate": "Date résolution",
+    "none": "Aucune décision"
+  },
+  "common": {
+    "language": "Langue"
+  }
+}

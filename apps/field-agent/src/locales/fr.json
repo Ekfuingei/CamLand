@@ -1,0 +1,28 @@
+{
+  "home": {
+    "title": "CamLand Agent Terrain",
+    "subtitle": "Arpentage hors ligne des parcelles",
+    "walkBoundary": "Parcourir le périmètre (GPS)",
+    "parcelsOffline": "Parcelles hors ligne: {{count}}",
+    "pendingSync": "En attente de sync: {{count}}",
+    "syncNow": "Synchroniser",
+    "syncing": "Synchronisation..."
+  },
+  "survey": {
+    "gettingLocation": "Obtention de la position...",
+    "locationError": "Autorisation de localisation requise pour arpenter les limites.",
+    "back": "Retour",
+    "points": "Points",
+    "addPoint": "Ajouter un point",
+    "complete": "Terminer",
+    "reset": "Réinitialiser",
+    "cancel": "Annuler",
+    "notEnoughPoints": "Pas assez de points",
+    "notEnoughPointsMsg": "Ajoutez au moins 3 points pour former une limite.",
+    "surveySaved": "Enquête enregistrée",
+    "surveySavedMsg": "Limite enregistrée hors ligne. Synchronisez quand connecté."
+  },
+  "common": {
+    "language": "Langue"
+  }
+}

@@ -1,0 +1,81 @@
+{
+  "nav": {
+    "logoTitle": "MINDCAF",
+    "logoSub": "Land Registry",
+    "dashboard": "Dashboard",
+    "approvals": "Pending Approvals",
+    "parcels": "All Parcels",
+    "transactions": "Transactions",
+    "disputes": "Disputes",
+    "reports": "Reports",
+    "map": "Parcels Map",
+    "landRegistry": "Land Registry"
+  },
+  "dashboard": {
+    "title": "Ministry Dashboard",
+    "subtitle": "CamLand Registry Control Center",
+    "totalParcels": "Total Parcels",
+    "pendingApprovals": "Pending Approvals",
+    "activeDisputes": "Active Disputes",
+    "quickActions": "Quick Actions",
+    "reviewRegistrations": "Review pending registrations",
+    "searchParcels": "Search parcels",
+    "generateReports": "Generate reports"
+  },
+  "parcels": {
+    "title": "All Parcels",
+    "subtitle": "National land registry",
+    "parcelId": "Parcel ID",
+    "region": "Region",
+    "division": "Division",
+    "area": "Area (m²)",
+    "status": "Status",
+    "owner": "Owner",
+    "previous": "Previous",
+    "next": "Next",
+    "pageOf": "Page {{current}} of {{total}}"
+  },
+  "approvals": {
+    "title": "Pending Approvals",
+    "subtitle": "Review and approve land transactions",
+    "parcel": "Parcel",
+    "type": "Type",
+    "initiator": "Initiator",
+    "date": "Date",
+    "actions": "Actions",
+    "approve": "Approve",
+    "reject": "Reject",
+    "noPending": "No pending approvals"
+  },
+  "transactions": {
+    "title": "Transactions",
+    "subtitle": "All land transactions",
+    "id": "ID",
+    "type": "Type",
+    "status": "Status",
+    "amount": "Amount (FCFA)",
+    "parcel": "Parcel",
+    "initiator": "Initiator",
+    "date": "Date"
+  },
+  "disputes": {
+    "title": "Disputes",
+    "subtitle": "Land dispute management (Phase 2)",
+    "comingSoon": "Dispute filing and court portal integration coming in Phase 2."
+  },
+  "map": {
+    "title": "Parcels Map",
+    "subtitle": "Geographic view of registered parcels",
+    "mapboxNote": "Mapbox integration — add VITE_MAPBOX_TOKEN to enable",
+    "parcelsLoaded": "{{count}} parcels loaded"
+  },
+  "reports": {
+    "title": "Reports",
+    "subtitle": "Generate national and regional reports",
+    "comingSoon": "Report generation and analytics coming in Phase 2."
+  },
+  "common": {
+    "loading": "Loading...",
+    "language": "Language"
+  }
+}

@@ -1,0 +1,368 @@
+/* CamLand Whistleblower Portal — Earth/Sand Light Theme */
+
+:root {
+  /* CamLand palette */
+  --color-bg: #f5f0e6;
+  --color-surface: #fff;
+  --color-primary: #2d5016;
+  --color-primary-dim: #244012;
+  --color-primary-light: #4a7c23;
+  --color-sand: #e8dcc4;
+  --color-sand-light: #f5f0e6;
+  --color-ink: #1c2528;
+  --color-ink-muted: #4a5c62;
+  --color-success: #2d5016;
+  --color-warning: #b8860b;
+  --color-terracotta: #c45c3e;
+
+  /* Typography — CamLand brand */
+  --font-sans: 'DM Sans', system-ui, -apple-system, sans-serif;
+  --font-serif: 'Instrument Serif', Georgia, serif;
+
+  /* Polish */
+  --radius: 10px;
+  --radius-lg: 16px;
+  --shadow: 0 2px 16px rgba(28, 37, 40, 0.06);
+  --shadow-lg: 0 8px 40px rgba(28, 37, 40, 0.1);
+  --shadow-hover: 0 12px 48px rgba(45, 80, 22, 0.12);
+  --transition: 0.2s ease;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--color-ink);
+  background: linear-gradient(180deg, #faf8f4 0%, var(--color-bg) 25%, #ebe4d8 100%);
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3 {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  line-height: 1.2;
+}
+
+/* ----- Login ----- */
+.wb-login {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+  animation: wbFadeIn 0.4s ease;
+}
+
+.wb-login-inner {
+  width: 100%;
+  max-width: 440px;
+  background: var(--color-surface);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-lg);
+  border: 1px solid rgba(45, 80, 22, 0.06);
+  padding: 2.5rem;
+}
+
+@keyframes wbFadeIn {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.wb-login-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 2rem;
+}
+
+.wb-login-header img {
+  width: 44px;
+  height: 44px;
+}
+
+.wb-login h1 {
+  font-size: 1.75rem;
+  color: var(--color-primary-dim);
+  margin: 0 0 0.5rem 0;
+}
+
+.wb-login .subtitle {
+  color: var(--color-ink-muted);
+  margin: 0 0 1.75rem 0;
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+
+.wb-login form {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.wb-login input {
+  padding: 0.9rem 1.2rem;
+  font-size: 1rem;
+  font-family: inherit;
+  border: 1px solid rgba(45, 80, 22, 0.2);
+  border-radius: var(--radius);
+  background: var(--color-surface);
+  color: var(--color-ink);
+  transition: border-color var(--transition), box-shadow var(--transition);
+}
+
+.wb-login input:focus {
+  outline: none;
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 3px rgba(45, 80, 22, 0.12);
+}
+
+.wb-login button[type="submit"] {
+  padding: 0.9rem 1.5rem;
+  font-size: 1rem;
+  font-weight: 600;
+  font-family: inherit;
+  background: var(--color-primary);
+  color: white;
+  border: none;
+  border-radius: var(--radius);
+  cursor: pointer;
+  transition: all var(--transition);
+}
+
+.wb-login button[type="submit"]:hover:not(:disabled) {
+  background: var(--color-primary-light);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 16px rgba(45, 80, 22, 0.3);
+}
+
+.wb-login button[type="submit"]:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.wb-lang-select {
+  padding: 0.4rem 0.8rem;
+  font-size: 0.9rem;
+  font-family: inherit;
+  border: 1px solid rgba(45, 80, 22, 0.2);
+  border-radius: var(--radius);
+  background: var(--color-surface);
+  color: var(--color-ink);
+  cursor: pointer;
+  transition: border-color var(--transition);
+}
+
+.wb-lang-select:hover,
+.wb-lang-select:focus {
+  border-color: var(--color-primary);
+  outline: none;
+}
+
+/* ----- Portal (logged in) ----- */
+.wb-portal {
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 2rem;
+  min-height: 100vh;
+  animation: wbFadeIn 0.4s ease;
+}
+
+.wb-portal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 2rem;
+  padding-bottom: 1.5rem;
+  border-bottom: 1px solid rgba(45, 80, 22, 0.12);
+}
+
+.wb-portal-header > div:first-child {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.wb-portal-header img {
+  width: 36px;
+  height: 36px;
+}
+
+.wb-portal-header h1 {
+  font-size: 1.35rem;
+  color: var(--color-primary-dim);
+  margin: 0;
+}
+
+.wb-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.wb-portal-header .wb-lang-select {
+  padding: 0.4rem 0.8rem;
+  font-size: 0.9rem;
+}
+
+.wb-portal-header button {
+  padding: 0.5rem 1rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+  font-family: inherit;
+  background: var(--color-ink-muted);
+  color: white;
+  border: none;
+  border-radius: var(--radius);
+  cursor: pointer;
+  transition: all var(--transition);
+}
+
+.wb-portal-header button:hover {
+  background: var(--color-ink);
+}
+
+/* Filters */
+.wb-portal .filters {
+  margin-bottom: 1.5rem;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.wb-portal .filters label {
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--color-ink);
+}
+
+.wb-portal .filters select {
+  padding: 0.5rem 1rem;
+  font-size: 0.9rem;
+  font-family: inherit;
+  border: 1px solid rgba(45, 80, 22, 0.2);
+  border-radius: var(--radius);
+  background: var(--color-surface);
+  color: var(--color-ink);
+  cursor: pointer;
+  transition: border-color var(--transition);
+}
+
+.wb-portal .filters select:focus {
+  outline: none;
+  border-color: var(--color-primary);
+}
+
+/* Report cards */
+.wb-portal .reports {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.wb-portal .report-card {
+  background: var(--color-surface);
+  padding: 1.5rem;
+  border-radius: var(--radius-lg);
+  border: 1px solid rgba(45, 80, 22, 0.08);
+  box-shadow: var(--shadow);
+  transition: all var(--transition);
+}
+
+.wb-portal .report-card:hover {
+  border-color: rgba(45, 80, 22, 0.15);
+  box-shadow: var(--shadow-hover);
+}
+
+.wb-portal .report-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-bottom: 1rem;
+  font-size: 0.875rem;
+  color: var(--color-ink-muted);
+}
+
+.wb-portal .report-meta .category {
+  font-weight: 600;
+  color: var(--color-primary);
+}
+
+.wb-portal .report-meta .status {
+  padding: 0.2rem 0.5rem;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: capitalize;
+}
+
+.wb-portal .report-meta .status.pending {
+  background: rgba(184, 134, 11, 0.15);
+  color: var(--color-warning);
+}
+
+.wb-portal .report-meta .status.under_review {
+  background: rgba(45, 80, 22, 0.12);
+  color: var(--color-success);
+}
+
+.wb-portal .report-meta .status.resolved {
+  background: rgba(45, 80, 22, 0.12);
+  color: var(--color-success);
+}
+
+.wb-portal .report-card .description {
+  margin: 0 0 0.75rem 0;
+  line-height: 1.6;
+  color: var(--color-ink);
+}
+
+.wb-portal .report-card .evidence {
+  font-size: 0.875rem;
+  color: var(--color-ink-muted);
+  margin: 0 0 1rem 0;
+}
+
+.wb-portal .report-card .actions button {
+  padding: 0.5rem 1rem;
+  margin-right: 0.5rem;
+  margin-top: 0.25rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  font-family: inherit;
+  background: var(--color-primary);
+  color: white;
+  border: none;
+  border-radius: var(--radius);
+  cursor: pointer;
+  transition: all var(--transition);
+}
+
+.wb-portal .report-card .actions button:hover {
+  background: var(--color-primary-light);
+  transform: translateY(-1px);
+}
+
+@media (max-width: 640px) {
+  .wb-login {
+    padding: 1.25rem;
+  }
+  .wb-login-inner {
+    padding: 1.75rem;
+  }
+  .wb-portal {
+    padding: 1.25rem;
+  }
+  .wb-portal-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1rem;
+  }
+  .wb-header-actions {
+    width: 100%;
+    justify-content: flex-start;
+  }
+}

@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" fill="none" aria-label="CamLand">
+  <!-- Stylized land parcel polygon + leaf - Cameroon land registry -->
+  <path d="M24 4L44 14v20L24 44L4 34V14L24 4z" fill="#2d5016" stroke="#1a3009" stroke-width="1.5" stroke-linejoin="round"/>
+  <path d="M24 12L36 18v12L24 36L12 30V18L24 12z" fill="#4a7c23" opacity="0.9"/>
+  <path d="M24 20l-4 2v8l4 2 4-2v-8l-4-2z" fill="#f5f0e6"/>
+</svg>

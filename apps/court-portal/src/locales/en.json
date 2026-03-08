@@ -1,0 +1,35 @@
+{
+  "nav": {
+    "logoTitle": "CamLand Tribunal",
+    "logoSub": "Land Disputes",
+    "dashboard": "Dashboard",
+    "disputes": "Disputes",
+    "rulings": "Rulings"
+  },
+  "dashboard": {
+    "title": "Tribunal Dashboard",
+    "subtitle": "Land dispute management",
+    "totalDisputes": "Total disputes",
+    "pending": "Pending"
+  },
+  "disputes": {
+    "title": "Disputes",
+    "subtitle": "List of land disputes",
+    "parcel": "Parcel",
+    "filer": "Filer",
+    "status": "Status",
+    "date": "Date",
+    "none": "No disputes"
+  },
+  "rulings": {
+    "title": "Rulings",
+    "subtitle": "Resolved disputes",
+    "parcel": "Parcel",
+    "ruling": "Ruling",
+    "resolutionDate": "Resolution date",
+    "none": "No rulings"
+  },
+  "common": {
+    "language": "Language"
+  }
+}

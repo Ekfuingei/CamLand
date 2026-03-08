@@ -1,0 +1,17 @@
+{
+  "name": "@camland/brand",
+  "version": "1.0.0",
+  "private": true,
+  "description": "CamLand brand assets, logo, and design tokens",
+  "exports": {
+    ".": "./src/index.ts",
+    "./theme.css": "./theme.css",
+    "./logo.svg": "./assets/logo.svg",
+    "./favicon.svg": "./assets/favicon.svg"
+  },
+  "files": [
+    "assets",
+    "theme.css",
+    "src"
+  ]
+}

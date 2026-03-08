@@ -1,0 +1,7 @@
+{
+  "name": "@camland/verification",
+  "version": "1.0.0",
+  "private": true,
+  "main": "./src/biometric.ts",
+  "types": "./src/biometric.ts"
+}

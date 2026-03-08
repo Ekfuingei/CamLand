@@ -1,0 +1,82 @@
+{
+  "nav": {
+    "dashboard": "CamLand",
+    "parcels": "My parcels",
+    "verify": "Verify a parcel",
+    "tax": "Pay land tax",
+    "dispute": "File a dispute",
+    "whistleblower": "Report fraud"
+  },
+  "login": {
+    "title": "CamLand",
+    "subtitle": "Digital Land Registry",
+    "email": "Email",
+    "password": "Password",
+    "submit": "Sign in",
+    "submitting": "Signing in...",
+    "error": "Error",
+    "emailRequired": "Email and password required",
+    "loginFailed": "Login failed",
+    "connectionError": "Unable to connect to server"
+  },
+  "dashboard": {
+    "welcome": "Welcome to CamLand",
+    "subtitle": "Manage your land titles with confidence",
+    "parcels": "My parcels",
+    "verify": "Verify a parcel",
+    "tax": "Pay land tax",
+    "dispute": "File a dispute",
+    "whistleblower": "Report fraud"
+  },
+  "parcels": {
+    "title": "My parcels",
+    "loading": "Loading...",
+    "empty": "No parcels registered"
+  },
+  "verify": {
+    "title": "Verify a parcel",
+    "parcelLabel": "Parcel ID",
+    "verifyBtn": "Verify",
+    "owner": "Owner",
+    "status": "Status",
+    "connectionError": "Connection error"
+  },
+  "payTax": {
+    "title": "Pay land tax",
+    "parcelLabel": "Parcel ID",
+    "payBtn": "Pay land tax",
+    "initiating": "Initiating payment via Mobile Money...",
+    "initiated": "Payment initiated. Ref: {{ref}}",
+    "error": "Error",
+    "connectionError": "Unable to contact server"
+  },
+  "dispute": {
+    "title": "File a dispute",
+    "parcelPlaceholder": "Contested parcel ID",
+    "descriptionPlaceholder": "Dispute description and evidence...",
+    "fee": "Filing fee: 5,000 FCFA",
+    "submitBtn": "File dispute",
+    "loginRequired": "Sign in to file a dispute.",
+    "initiating": "Initiating fee payment (5,000 FCFA)...",
+    "initiated": "Payment initiated. Ref: {{ref}}. Pay then file with this reference.",
+    "filed": "Dispute filed.",
+    "connectionError": "Connection error."
+  },
+  "whistleblower": {
+    "title": "Report fraud",
+    "category": "Category",
+    "categoryFraud": "Fraud",
+    "categoryManipulation": "Manipulation",
+    "categoryCorruption": "Corruption",
+    "categoryOther": "Other",
+    "description": "Description (min. 20 characters)",
+    "placeholder": "Describe the fraud or manipulation...",
+    "submitBtn": "Send anonymously",
+    "success": "✓ Report received",
+    "successMsg": "Your report will be reviewed by the independent bureau. You remain anonymous if you wish."
+  },
+  "common": {
+    "language": "Language",
+    "error": "Error"
+  }
+}

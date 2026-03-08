@@ -1,0 +1,59 @@
+# Hyperledger Fabric network for CamLand
+# Run: cd fabric/network && ./byfn.sh up
+# Or use Fabric samples: https://github.com/hyperledger/fabric-samples
+
+version: '3.7'
+
+networks:
+  camland:
+    driver: bridge
+
+services:
+  orderer.camland.cm:
+    image: hyperledger/fabric-orderer:2.5
+    environment:
+      - FABRIC_CFG_PATH=/etc/hyperledger/fabric
+      - ORDERER_GENERAL_LISTENADDRESS=0.0.0.0
+      - ORDERER_GENERAL_LISTENPORT=7050
+      - ORDERER_GENERAL_LOCALMSPID=OrdererMSP
+      - ORDERER_GENERAL_LOCALMSPDIR=/var/hyperledger/orderer/msp
+      - ORDERER_GENERAL_TLS_ENABLED=true
+      - ORDERER_GENERAL_TLS_PRIVATEKEY=/var/hyperledger/orderer/tls/server.key
+      - ORDERER_GENERAL_TLS_CERTIFICATE=/var/hyperledger/orderer/tls/server.crt
+      - ORDERER_GENERAL_TLS_ROOTCAS=[/var/hyperledger/orderer/tls/ca.crt]
+    ports:
+      - "7050:7050"
+    command: orderer
+    volumes:
+      - ./crypto-config/ordererOrganizations:/var/hyperledger/orderer/msp
+      - ./crypto-config/ordererOrganizations/orderer/tls:/var/hyperledger/orderer/tls
+    networks:
+      - camland
+
+  peer0.mindcaf.camland.cm:
+    image: hyperledger/fabric-peer:2.5
+    environment:
+      - CORE_PEER_ID=peer0.mindcaf.camland.cm
+      - CORE_PEER_ADDRESS=peer0.mindcaf.camland.cm:7051
+      - CORE_PEER_LISTENADDRESS=0.0.0.0:7051
+      - CORE_PEER_CHAINCODEADDRESS=peer0.mindcaf.camland.cm:7052
+      - CORE_PEER_CHAINCODELISTENADDRESS=0.0.0.0:7052
+      - CORE_PEER_GOSSIP_BOOTSTRAP=peer0.mindcaf.camland.cm:7051
+      - CORE_PEER_GOSSIP_EXTERNALENDPOINT=peer0.mindcaf.camland.cm:7051
+      - CORE_PEER_LOCALMSPID=MindcafMSP
+      - CORE_PEER_MSPCONFIGPATH=/etc/hyperledger/fabric/msp
+      - CORE_PEER_TLS_ENABLED=true
+    ports:
+      - "7051:7051"
+      - "7052:7052"
+    command: peer node start
+    volumes:
+      - ./crypto-config/peerOrganizations/mindcaf.camland.cm/peers/peer0.mindcaf.camland.cm/msp:/etc/hyperledger/fabric/msp
+      - ./crypto-config/peerOrganizations/mindcaf.camland.cm/peers/peer0.mindcaf.camland.cm/tls:/etc/hyperledger/fabric/tls
+    networks:
+      - camland
+    depends_on:
+      - orderer.camland.cm
+
+  # CamLand chaincode runs on peer - use peer chaincode lifecycle for deploy
+  # See fabric/README.md for full setup with cryptogen/configtxgen

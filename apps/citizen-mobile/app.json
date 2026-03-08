@@ -1,0 +1,18 @@
+{
+  "expo": {
+    "name": "CamLand Citizen",
+    "slug": "camland-citizen",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "dark",
+    "splash": {
+      "backgroundColor": "#0d2818"
+    },
+    "android": {
+      "package": "cm.camland.citizen"
+    },
+    "ios": {
+      "bundleIdentifier": "cm.camland.citizen"
+    }
+  }
+}

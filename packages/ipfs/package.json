@@ -1,0 +1,16 @@
+{
+  "name": "@camland/ipfs",
+  "version": "1.0.0",
+  "private": true,
+  "main": "./src/index.ts",
+  "types": "./src/index.ts",
+  "scripts": {
+    "lint": "eslint src --ext .ts"
+  },
+  "dependencies": {
+    "pinata-sdk": "^1.0.0"
+  },
+  "devDependencies": {
+    "typescript": "^5.3.0"
+  }
+}
